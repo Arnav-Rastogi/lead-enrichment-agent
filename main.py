@@ -46,7 +46,7 @@ def process(domain: str, llm, search, args) -> dict:
 
 def save(results: list):
     payload = {"generated_at_utc": datetime.now(timezone.utc).isoformat(), "results": results}
-    (OUTPUT_DIR / "enrichment_results.json").write_text(
+    (OUTPUT_DIR / "output.json").write_text(
         json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
     rows = []
@@ -68,7 +68,7 @@ def save(results: list):
             "estimated_cost_usd": item["usage"]["estimated_cost_usd"],
             "error": item["error"],
         })
-    pd.DataFrame(rows).to_csv(OUTPUT_DIR / "enrichment_summary.csv", index=False)
+    pd.DataFrame(rows).to_csv(OUTPUT_DIR / "output.csv", index=False)
 
 
 def main():
